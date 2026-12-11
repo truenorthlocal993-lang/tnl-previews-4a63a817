@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Ridgeway Heating & Cooling: motion layer (motion-ridgeway.css)
+   Animation Specialist, Dec 11, 2026. Pure CSS, no dependencies, $0.
+   Pair with motion-ridgeway.js. Everything is opt-in through data-motion
+   attributes and only animates when <html> has class "rw-motion" (added by
+   the JS only when motion is allowed). Without JS, or with
+   prefers-reduced-motion: reduce, the page is fully static and complete.
+
+   Moves
+     1. data-motion="depth-hero"  scroll-linked 3D settle of the hero visual
+     2. data-motion="cover"       solid services panel slides over the hero
+     3. data-motion="tilt"        tactile pointer-depth on service cards
+        data-motion="lift"        optional subtle scroll lift for [data-lift-item]
+        data-motion="press"       tactile press on buttons
+   ========================================================================== */
+
+:root {
+  /* Tunables. Override on :root in the site CSS if needed. */
+  --rw-depth-tilt: 10deg;       /* hero visual start tilt (rotateX) */
+  --rw-depth-turn: -5deg;       /* hero visual start turn (rotateY) */
+  --rw-depth-scale: 0.94;       /* hero visual start scale */
+  --rw-depth-shift: 28px;       /* hero visual start drop */
+  --rw-depth-persp: 1200px;
+  --rw-tilt-max: 5deg;          /* card pointer tilt limit */
+  --rw-lift-max: 4deg;          /* card scroll lift limit */
+  --rw-cover-radius: 22px;      /* rounded top corners of the covering panel */
+  --rw-cover-lip: 28px;         /* how much hero stays visible under the header once covered */
+  --rw-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  --rw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep sideways overflow from rotated 3D edges. clip (not hidden) keeps
+   position: sticky working. */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* ---------- 1. Hero visual: scroll-linked 3D depth settle ---------- */
+[data-motion="depth-hero"] { perspective: var(--rw-depth-persp); perspective-origin: 50% 40%; }
+[data-motion="depth-hero"] [data-depth-target] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.rw-motion [data-motion="depth-hero"] [data-depth-target] {
+  --p: 0;                     /* 0 = start pose, 1 = settled flat */
+  transform:
+    translate3d(0, calc((1 - var(--p)) * var(--rw-depth-shift)), 0)
+    rotateX(calc((1 - var(--p)) * var(--rw-depth-tilt)))
+    rotateY(calc((1 - var(--p)) * var(--rw-depth-turn)))
+    scale(calc(var(--rw-depth-scale) + (1 - var(--rw-depth-scale)) * var(--p)));
+  will-change: transform;
+}
+
+/* Hero copy eases back a touch and dims as the services panel covers it.
+   Only active when the cover layout below is on. */
+.rw-motion .rw-cover-on [data-motion="depth-hero"] [data-depth-copy] {
+  --c: 0;
+  transform: translate3d(0, calc(var(--c) * -36px), 0) scale(calc(1 - var(--c) * 0.03));
+  opacity: calc(1 - var(--c));   /* fully gone once the panel has covered the hero, no ghost text */
+  will-change: transform, opacity;
+}
+
+/* ---------- 2. Solid panel cover (hero stays pinned, services slide over) ---------- */
+/* Applied only when the JS confirms the hero fits the viewport height.
+   Otherwise the page scrolls normally and move 1 still plays. */
+.rw-cover-on [data-motion="depth-hero"] {
+  position: sticky;
+  top: var(--rw-header-h, 0px);
+  z-index: 0;
+}
+/* Sections that follow the cover must paint above the pinned hero, or the hero shows
+   through again once the cover scrolls off. */
+.rw-cover-on .rw-cover-group > :not([data-motion="depth-hero"]) {
+  position: relative;
+  z-index: 1;
+}
+/* The covering panel and the sections after it must be opaque, otherwise the pinned hero
+   shows through them. Defaults to the page background; override --rw-cover-bg if needed. */
+.rw-cover-on .rw-cover-group > :not([data-motion="depth-hero"]) {
+  background-color: var(--rw-cover-bg, var(--paper, #F5F1EA));
+}
+.rw-cover-on [data-motion="cover"] {
+  position: relative;
+  z-index: 1;
+  /* Pull the panel up so it finishes covering while a slim lip of the hero still shows
+     under the header. Without this, the empty lower part of the hero reads as a blank band. */
+  margin-top: calc(-1 * max(0px, 100svh - var(--rw-header-h, 0px) - var(--rw-hero-h, 100svh) - var(--rw-cover-lip, 28px)));
+  border-radius: var(--rw-cover-radius) var(--rw-cover-radius) 0 0;
+  box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, 0.45);
+}
+/* A hairline along the leading edge keeps the panel edge crisp on dark-on-dark. */
+.rw-cover-on [data-motion="cover"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.10);
+  pointer-events: none;
+}
+
+/* ---------- 3. Service cards: tactile pointer depth + scroll lift ---------- */
+[data-motion="tilt"] { perspective: 900px; }
+[data-motion="tilt"] > *,
+[data-motion="tilt"][data-tilt-self] { transform-style: preserve-3d; }
+
+.rw-motion [data-motion="tilt"] {
+  --rx: 0deg; --ry: 0deg; --lift: 0px; --lx: 0deg;
+  transform:
+    perspective(900px)
+    translate3d(0, var(--lift), 0)
+    rotateX(calc(var(--rx) + var(--lx)))
+    rotateY(var(--ry));
+  /* No transition on transform: scroll lift must track scroll exactly so reverse matches.
+     The hover settle back to flat is eased in JS instead. */
+  transition: box-shadow 0.4s var(--rw-ease);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rw-motion [data-motion="tilt"]:hover,
+  .rw-motion [data-motion="tilt"]:focus-within {
+    box-shadow: var(--rw-shadow);
+  }
+}
+/* Soft light that follows the pointer, kept very faint (no glow). */
+.rw-motion [data-motion="tilt"] { position: relative; }
+.rw-motion [data-motion="tilt"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--rw-ease);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 60%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rw-motion [data-motion="tilt"]:hover::after { opacity: 1; }
+}
+
+/* Optional: inner layers that float slightly above the card for real depth. */
+[data-motion="tilt"] [data-depth-layer] { transition: transform 0.5s var(--rw-ease); }
+.rw-motion [data-motion="tilt"]:hover [data-depth-layer],
+.rw-motion [data-motion="tilt"]:focus-within [data-depth-layer] {
+  transform: translateZ(18px);
+}
+
+/* Touch: no tilt, just a small press so taps feel physical. */
+@media (pointer: coarse) {
+  .rw-motion [data-motion="tilt"]:active { transform: perspective(900px) scale(0.985); }
+}
+
+/* ---------- Buttons: tactile press ---------- */
+[data-motion="press"] { transition: transform 0.18s var(--rw-ease), background-color 0.18s ease, color 0.18s ease; }
+.rw-motion [data-motion="press"]:hover { transform: translate3d(0, -1px, 0); }
+.rw-motion [data-motion="press"]:active { transform: translate3d(0, 1px, 0) scale(0.985); }
+
+/* ---------- Mobile simplification ---------- */
+@media (max-width: 767px) {
+  :root {
+    --rw-depth-tilt: 6deg;
+    --rw-depth-turn: -3deg;
+    --rw-depth-scale: 0.96;
+    --rw-depth-shift: 16px;
+    --rw-cover-radius: 16px;
+    --rw-cover-lip: 18px;
+  }
+}
+@media (max-height: 640px) and (min-width: 768px) {
+  :root { --rw-depth-tilt: 8deg; --rw-depth-shift: 20px; }
+}
+
+/* ---------- Reduced motion: static, finished page ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion], [data-motion] *, [data-depth-target], [data-depth-copy] {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+  [data-depth-target], [data-depth-copy], [data-motion="tilt"], [data-motion="press"] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
