@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Sugar Mama Cakes: motion layer (motion-bakery.css)
+   Animation Specialist, Dec 11, 2026. Pair with js/motion-bakery.js.
+   Replaces motion-ridgeway.css / .js on this site (load only one pair).
+   Motion runs only when <html> has .smc-motion (added by the JS when motion
+   is allowed). Without JS or with reduced motion the page is static and complete.
+   ========================================================================== */
+
+:root {
+  --smc-navy: #1a120e;
+  --smc-cream: #f6ecda;
+  --smc-gold: #d9b878;
+  --smc-rose: #e8b9a0;
+  --smc-depth-tilt: 9deg;       /* hero visual start tilt (rotateX) */
+  --smc-depth-turn: -6deg;      /* hero visual start turn (rotateY) */
+  --smc-depth-scale: 0.94;
+  --smc-depth-shift: 26px;
+  --smc-depth-persp: 1300px;
+  --smc-cover-radius: 26px;
+  --smc-cover-lip: 28px;
+  --smc-cover-bg: var(--smc-navy); /* MUST be opaque: zero bleed-through */
+  --smc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body { overflow-x: clip; }   /* clip (not hidden) keeps position: sticky working */
+
+/* ---------- 1. Hero depth settle ---------- */
+[data-motion="depth-hero"] { perspective: var(--smc-depth-persp); perspective-origin: 50% 40%; }
+[data-motion="depth-hero"] .smc-depth-host { perspective: var(--smc-depth-persp); perspective-origin: 50% 40%; }
+[data-motion="depth-hero"] [data-depth-target] { transform-style: preserve-3d; backface-visibility: hidden; }
+.smc-motion [data-motion="depth-hero"] [data-depth-target] {
+  --p: 0;  /* 0 = start pose, 1 = settled flat */
+  transform:
+    translate3d(0, calc((1 - var(--p)) * var(--smc-depth-shift)), 0)
+    rotateX(calc((1 - var(--p)) * var(--smc-depth-tilt)))
+    rotateY(calc((1 - var(--p)) * var(--smc-depth-turn)))
+    scale(calc(var(--smc-depth-scale) + (1 - var(--smc-depth-scale)) * var(--p)));
+  will-change: transform;
+}
+/* Floating hero card: never tilted, never inherits a 3D transform. Keep it OUTSIDE
+   [data-depth-target]; its own position (usually absolute) is left untouched. */
+[data-hero-card] { transform: none !important; rotate: none !important; }
+
+/* Hero copy eases back and fades out as the panel covers it (cover mode only). */
+.smc-motion.smc-cover-on [data-motion="depth-hero"] [data-depth-copy] {
+  --c: 0;
+  transform: translate3d(0, calc(var(--c) * -36px), 0) scale(calc(1 - var(--c) * 0.03));
+  opacity: calc(1 - var(--c));
+  will-change: transform, opacity;
+}
+
+/* ---------- Solid panel cover ---------- */
+.smc-cover-group { position: relative; }
+.smc-cover-on [data-motion="depth-hero"] { position: sticky; top: var(--smc-header-h, 0px); z-index: 0; }
+.smc-cover-on .smc-cover-group > :not([data-motion="depth-hero"]) {
+  position: relative; z-index: 1; background-color: var(--smc-cover-bg);
+}
+.smc-cover-on [data-motion="cover"] {
+  border-radius: var(--smc-cover-radius) var(--smc-cover-radius) 0 0;
+  box-shadow: 0 -24px 48px -20px rgba(0, 0, 0, 0.55);
+  background-color: var(--smc-cover-bg);
+}
+
+/* ---------- 2. Service icons ---------- */
+[data-smc-icon] { transform-origin: 50% 90%; backface-visibility: hidden; }
+[data-smc-icon] [data-part] { transform-box: fill-box; transform-origin: 50% 100%; }
+.smc-icon-host [data-smc-icon="celebration"] { transition: filter 0.5s var(--smc-ease); }
+
+/* Trigger set: hover, keyboard focus, selected tab. */
+.smc-motion .smc-icon-host:hover [data-smc-icon="celebration"],
+.smc-motion .smc-icon-host:focus-visible [data-smc-icon="celebration"],
+.smc-motion .smc-icon-host.is-active [data-smc-icon="celebration"],
+.smc-motion .smc-icon-host[aria-selected="true"] [data-smc-icon="celebration"] {
+  animation: smc-cake-lift 0.9s var(--smc-ease) both;
+  filter: drop-shadow(0 0 6px rgba(255, 196, 120, 0.45));
+}
+.smc-motion .smc-icon-host:hover [data-smc-icon="tiers"],
+.smc-motion .smc-icon-host:focus-visible [data-smc-icon="tiers"],
+.smc-motion .smc-icon-host.is-active [data-smc-icon="tiers"],
+.smc-motion .smc-icon-host[aria-selected="true"] [data-smc-icon="tiers"] { animation: smc-tier-rise 0.95s var(--smc-ease) both; }
+.smc-motion .smc-icon-host:hover [data-smc-icon="cupcakes"],
+.smc-motion .smc-icon-host:focus-visible [data-smc-icon="cupcakes"],
+.smc-motion .smc-icon-host.is-active [data-smc-icon="cupcakes"],
+.smc-motion .smc-icon-host[aria-selected="true"] [data-smc-icon="cupcakes"] { animation: smc-swirl-bounce 0.85s var(--smc-ease) both; }
+.smc-motion .smc-icon-host:hover [data-smc-icon="event"],
+.smc-motion .smc-icon-host:focus-visible [data-smc-icon="event"],
+.smc-motion .smc-icon-host.is-active [data-smc-icon="event"],
+.smc-motion .smc-icon-host[aria-selected="true"] [data-smc-icon="event"] { animation: smc-box-glide 0.9s var(--smc-ease) both; }
+
+/* Inline SVG parts (optional, richer): data-part="flame|tier|frosting|topper|lid|ribbon|card" */
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) svg[data-smc-icon].smc-has-parts { animation: none; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="flame"] { animation: smc-flame 1.4s ease-in-out 3 both; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="cake"] { animation: smc-lift-sm 0.9s var(--smc-ease) both; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="tier"] { animation: smc-part-rise 0.8s var(--smc-ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="frosting"] { animation: smc-squash 0.8s var(--smc-ease) both; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="topper"] { animation: smc-bob 0.9s var(--smc-ease) 0.08s both; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="lid"] { animation: smc-lid 0.9s var(--smc-ease) both; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="ribbon"] { animation: smc-ribbon 0.9s var(--smc-ease) 0.1s both; transform-origin: 50% 50%; }
+.smc-motion .smc-icon-host:is(:hover, :focus-visible, .is-active, [aria-selected="true"]) [data-part="card"] { animation: smc-card 0.9s var(--smc-ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+@keyframes smc-cake-lift { 0% { transform: translate3d(0,0,0) rotate(0); } 35% { transform: translate3d(0,-5px,0) rotate(-3deg); } 65% { transform: translate3d(0,-3px,0) rotate(1.5deg); } 100% { transform: translate3d(0,-2px,0) rotate(0); } }
+@keyframes smc-tier-rise { 0% { transform: translate3d(0,0,0) scale(1,1); } 30% { transform: translate3d(0,2px,0) scale(1.04,0.94); } 60% { transform: translate3d(0,-5px,0) scale(0.98,1.04); } 100% { transform: translate3d(0,-2px,0) scale(1,1); } }
+@keyframes smc-swirl-bounce { 0% { transform: translate3d(0,0,0) scale(1,1); } 25% { transform: translate3d(0,1px,0) scale(1.06,0.92); } 55% { transform: translate3d(0,-6px,0) scale(0.96,1.05); } 80% { transform: translate3d(0,-1px,0) scale(1.02,0.98); } 100% { transform: translate3d(0,-2px,0) scale(1,1); } }
+@keyframes smc-box-glide { 0% { transform: translate3d(0,0,0) rotate(0); } 40% { transform: translate3d(3px,-4px,0) rotate(4deg); } 70% { transform: translate3d(-1px,-2px,0) rotate(-1.5deg); } 100% { transform: translate3d(0,-2px,0) rotate(0); } }
+@keyframes smc-flame { 0%, 100% { transform: scale(1,1); opacity: 1; } 25% { transform: scale(0.88,1.12) skewX(-3deg); opacity: 0.92; } 50% { transform: scale(1.06,0.94); opacity: 1; } 75% { transform: scale(0.94,1.08) skewX(2deg); opacity: 0.95; } }
+@keyframes smc-lift-sm { 0% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } 100% { transform: translateY(-1px); } }
+@keyframes smc-part-rise { 0% { transform: translateY(0) scale(1,1); } 40% { transform: translateY(-2.5px) scale(1,1.03); } 100% { transform: translateY(0) scale(1,1); } }
+@keyframes smc-squash { 0% { transform: scale(1,1); } 30% { transform: scale(1.08,0.88); } 60% { transform: scale(0.96,1.06); } 100% { transform: scale(1,1); } }
+@keyframes smc-bob { 0% { transform: translateY(0); } 35% { transform: translateY(1px); } 60% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+@keyframes smc-lid { 0% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-3px) rotate(-5deg); } 100% { transform: translateY(0) rotate(0); } }
+@keyframes smc-ribbon { 0% { transform: scale(1) rotate(0); } 45% { transform: scale(1.18) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes smc-card { 0% { transform: translate(0,0); } 45% { transform: translate(3px,-2px); } 100% { transform: translate(0,0); } }
+
+/* ---------- 3. 3D cake stage ---------- */
+#sugar-mama-3d-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 38%, rgba(255, 246, 222, 0.75), rgba(255, 246, 222, 0) 70%),
+    linear-gradient(180deg, rgba(251, 244, 228, 0) 55%, rgba(244, 232, 208, 0.85) 100%),
+    url(../assets/backdrop/stage-marble.jpg) 50% 0 / cover no-repeat,
+    #f4e8d2;
+  box-shadow: 0 0 0 7px rgba(255, 251, 240, 0.7), 0 0 0 8px rgba(184, 142, 58, 0.5), 0 50px 80px -40px rgba(86, 46, 18, 0.7), inset 0 0 0 1px rgba(184, 142, 58, 0.35), inset 0 -60px 80px -50px rgba(120, 76, 34, 0.25);
+}
+.smc-cake-view { position: relative; width: 100%; height: clamp(340px, 52vh, 560px); }
+.smc-cake-canvas {
+  display: block; width: 100%; height: 100%;
+  cursor: grab; touch-action: pan-y;            /* vertical page scroll stays native on phones */
+  -webkit-tap-highlight-color: transparent; outline: none;
+}
+.smc-cake-canvas:focus-visible { box-shadow: inset 0 0 0 2px #8B2942; border-radius: 20px; }
+#sugar-mama-3d-stage.is-grabbing .smc-cake-canvas { cursor: grabbing; }
+.smc-cake-ui {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 4px 16px 24px; text-align: center;
+}
+.smc-cake-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.smc-cake-pill, #sugar-mama-3d-stage [data-cake-layer] {
+  font: inherit; font-size: 0.875rem; letter-spacing: 0.01em;
+  padding: 9px 16px; min-height: 44px; border-radius: 999px; cursor: pointer;
+  color: #2b1810; background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(246, 233, 208, 0.92));
+  border: 1px solid #b39770; box-shadow: 0 8px 14px -10px rgba(90, 52, 24, 0.6), inset 0 1px 0 #fff;
+  transition: background-color 0.35s var(--smc-ease), border-color 0.35s var(--smc-ease), color 0.35s var(--smc-ease), transform 0.2s var(--smc-ease);
+}
+.smc-cake-pill:hover { border-color: #8B2942; }
+.smc-cake-pill:active { transform: scale(0.97); }
+.smc-cake-pill:focus-visible { outline: 2px solid #8B2942; outline-offset: 2px; }
+.smc-cake-pill.is-active, #sugar-mama-3d-stage [data-cake-layer].is-active {
+  background: #2b1810; color: #f6ecda; border-color: #2b1810;
+}
+.smc-cake-caption { margin: 0; min-height: 2.8em; color: #4a3628; font-size: 0.95rem; line-height: 1.4; }
+.smc-cake-caption strong { display: block; color: #2b1810; font-weight: 600; letter-spacing: 0.02em; }
+[data-cake-fallback] { display: block; }
+.smc-cake-live [data-cake-fallback] { display: none; }
+
+/* No-JS / no-canvas fallback: a drawn three-tier cake so the stage is never an empty box. */
+#sugar-mama-3d-stage:not(.smc-cake-live):not(:has([data-cake-fallback]))::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 240px; height: 290px; transform: translate(-50%, -50%);
+  background:
+    radial-gradient(50% 50% at 50% 50%, #fbf3e3 96%, transparent 100%) 50% 0 / 120px 26px no-repeat,
+    linear-gradient(90deg, #c6aa80, #fbf2e0 35%, #d9c19a 80%, #b39770) 50% 13px / 120px 64px no-repeat,
+    radial-gradient(50% 50% at 50% 50%, #f4e6cb 96%, transparent 100%) 50% 66px / 172px 34px no-repeat,
+    linear-gradient(90deg, #c6aa80, #fbf2e0 35%, #d9c19a 80%, #b39770) 50% 83px / 172px 70px no-repeat,
+    radial-gradient(50% 50% at 50% 50%, #f1e1c4 96%, transparent 100%) 50% 140px / 230px 42px no-repeat,
+    linear-gradient(90deg, #c6aa80, #fbf2e0 35%, #d9c19a 80%, #b39770) 50% 161px / 230px 78px no-repeat,
+    radial-gradient(50% 50% at 50% 50%, #e9d29e 90%, transparent 100%) 50% 226px / 240px 30px no-repeat,
+    linear-gradient(90deg, #6b5530, #f0dcaa 45%, #8a6a3a) 50% 248px / 26px 34px no-repeat;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  :root { --smc-depth-tilt: 5deg; --smc-depth-turn: -3deg; --smc-depth-scale: 0.96; --smc-depth-shift: 14px; --smc-cover-radius: 18px; --smc-cover-lip: 18px; }
+  .smc-cake-view { height: clamp(300px, 46vh, 420px); }
+  .smc-cake-pill, #sugar-mama-3d-stage [data-cake-layer] { padding: 8px 13px; font-size: 0.8125rem; min-height: 44px; }
+}
+@media (max-height: 640px) and (min-width: 768px) {
+  :root { --smc-depth-tilt: 7deg; --smc-depth-shift: 18px; }
+  .smc-cake-view { height: 340px; }
+}
+
+/* ---------- Reduced motion: static, finished page ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-depth-target], [data-depth-copy], [data-smc-icon], [data-smc-icon] *, .smc-cake-pill {
+    animation: none !important; transition: none !important; will-change: auto !important;
+  }
+  [data-depth-target], [data-depth-copy] { transform: none !important; opacity: 1 !important; }
+  .smc-icon-host [data-smc-icon] { filter: none !important; }
+}
