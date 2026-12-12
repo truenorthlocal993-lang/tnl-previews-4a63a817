@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ridgeway Heating &amp; Cooling · Sample showcase</title>
+  <meta name="description" content="Sample showcase site for a fictional heating and cooling business, with built-in layout notes.">
+  <meta name="theme-color" content="#06132A">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon-180.png">
+  <link rel="preload" as="image" href="assets/img/hero-house-1920.webp" imagesrcset="assets/img/hero-house-1200.webp 1200w, assets/img/hero-house-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="ribbon" role="note">
+    <p><span>Ridgeway Heating &amp; Cooling is a fictional business. Prices are sample figures and nothing on this page sends a request.</span></p>
+  </div>
+
+  <div class="dock" role="group" aria-label="Page controls">
+    <button class="pill" type="button" data-motion-toggle aria-pressed="true">Motion: <b>On</b></button>
+    <button class="pill pill--notes" type="button" data-notes-toggle aria-pressed="false">Layout notes: <b>Off</b></button>
+  </div>
+
+  <header class="site-header" data-note-anchor="header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="#top" aria-label="Ridgeway Heating and Cooling, back to top">
+        <img src="assets/brand/ridgeway-lockup-light-on-dark.svg" alt="Ridgeway Heating &amp; Cooling" width="157" height="36">
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#story">How it works</a>
+        <a href="#services">Services</a>
+        <a href="#estimate">Estimate</a>
+        <a href="#layout-notes">Layout notes</a>
+      </nav>
+      <div class="site-header__cta">
+        <a class="phone-link" href="tel:+15550148290">(555) 014-8290</a>
+        <a class="btn btn--copper btn--sm" href="#quote">Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CHAPTER 1: HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__planes" aria-hidden="true">
+        <div class="plane plane--far">
+          <img src="assets/img/hero-house-1920.webp" srcset="assets/img/hero-house-1200.webp 1200w, assets/img/hero-house-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        </div>
+        <div class="plane plane--haze"></div>
+        <div class="plane plane--near">
+          <img src="assets/img/hero-foreground.webp" alt="" width="1920" height="368" decoding="async">
+        </div>
+        <div class="plane plane--vignette"></div>
+      </div>
+      <div class="wrap hero__inner">
+        <p class="badge mono"><span class="badge__dot"></span>Sample showcase</p>
+        <h1 class="display" id="hero-title">A warmer home, <em>without</em> the guesswork.</h1>
+        <p class="lede">Heating repairs, heat pumps and seasonal tune-ups from a small, careful crew that writes the price down before any work starts.</p>
+        <div class="cta-row">
+          <a class="btn btn--copper" href="tel:+15550148290">Call (555) 014-8290</a>
+          <a class="btn btn--ghost" href="#quote">Get a written quote</a>
+        </div>
+        <ul class="hero__facts" aria-label="What every visit includes">
+          <li><span class="mono">01</span>Written price before work</li>
+          <li><span class="mono">02</span>Floors covered, mess cleared</li>
+          <li><span class="mono">03</span>Short note of what we did and what to watch</li>
+        </ul>
+      </div>
+      <a class="scroll-cue mono" href="#story">Scroll to step inside</a>
+    </section>
+    <div class="note-slot" data-note-slot="header hero"></div>
+
+    <!-- CHAPTER 2: PINNED PORTAL -->
+    <section class="portal" id="story" aria-labelledby="portal-title">
+      <div class="portal__stage">
+        <img class="portal__backdrop" src="assets/img/ridgeline-stage.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1920" height="1080">
+        <div class="portal__intro">
+          <p class="eyebrow mono">How a visit works</p>
+          <h2 class="h2" id="portal-title">Step inside a <em>proper</em> service call.</h2>
+        </div>
+        <div class="portal__window">
+          <div class="portal__counter">
+            <img class="portal__img" src="assets/img/service-technician-craft.webp" alt="A technician kneels at an open indoor heating unit, checking its copper lines with a screwdriver." loading="lazy" decoding="async" width="1200" height="900">
+          </div>
+          <div class="portal__frame" aria-hidden="true"></div>
+        </div>
+        <div class="portal__scrim" aria-hidden="true"></div>
+        <div class="portal__chapters">
+          <article class="chapter">
+            <p class="chapter__num mono">01 / 03 · Listen</p>
+            <h3 class="chapter__title">We ask before we open anything.</h3>
+            <p>Five minutes on what you’ve heard, smelled and felt saves an hour of guessing. Then we test, not assume.</p>
+          </article>
+          <article class="chapter">
+            <p class="chapter__num mono">02 / 03 · Price</p>
+            <h3 class="chapter__title">The price is written first.</h3>
+            <p>You see the fix, the parts and the total on paper before a single screw turns. No surprises on the invoice.</p>
+          </article>
+          <article class="chapter">
+            <p class="chapter__num mono">03 / 03 · Leave it better</p>
+            <h3 class="chapter__title">We leave it quieter than we found it.</h3>
+            <p>Filters checked, drains cleared, floors wiped. You get a short note of what we did and what to watch.</p>
+          </article>
+        </div>
+        <ol class="portal__ticks" aria-hidden="true"><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+    <div class="note-slot" data-note-slot="portal"></div>
+
+    <!-- CHAPTER 3: SERVICES -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="services__depth" aria-hidden="true"><img class="services__ridge" src="assets/img/ridgeline-stage.webp" alt="" loading="lazy" decoding="async" width="1920" height="1080"><img class="services__mark" src="assets/brand/ridgeway-mark-dark-on-light.svg" alt="" width="360" height="360"></div>
+      <div class="wrap services__grid">
+        <header class="services__head">
+          <p class="eyebrow eyebrow--light mono">Services</p>
+          <h2 class="h2 reveal" id="services-title">Three jobs, done <em>properly</em>.</h2>
+          <p class="body-lg">No forty-item menu. Three things this crew does every day, and exactly what each visit includes.</p>
+        </header>
+
+        <article class="svc svc--heat">
+          <div class="svc__glow" aria-hidden="true"></div>
+          <span class="svc__icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.75" width="14" height="18.5" rx="1.75"/><path d="M8.25 6.5h7.5M8.25 9h7.5"/><path d="M8.75 21.25v-5a3.25 3.25 0 0 1 6.5 0v5"/><path d="M12 16.6c1.05.9 1.5 1.55 1.5 2.3a1.5 1.5 0 0 1-3 0c0-.5.2-.9.55-1.3.1.4.3.65.6.7.05-.65 0-1.1.35-1.7z"/></svg></span>
+          <p class="svc__tag mono">Heating not working</p>
+          <h3 class="svc__title">Heating &amp; boiler rescue</h3>
+          <p>Furnaces, boilers and radiators that won’t fire, short-cycle or bang. We diagnose the fault and give you a written price before the repair.</p>
+          <ul class="ticks">
+            <li>Ignition, pilot and flame-sensor faults</li>
+            <li>Radiator bleed and pressure reset</li>
+            <li>Carbon monoxide safety check</li>
+          </ul>
+        </article>
+
+        <article class="svc svc--cool">
+          <figure class="svc__media">
+            <img class="svc__photo" src="assets/img/service-hvac-unit.webp" alt="An outdoor heat pump unit sits on a concrete pad beside a sided house wall and green shrubs." loading="lazy" decoding="async" width="1200" height="900">
+          </figure>
+          <div class="svc__body">
+            <span class="svc__icon svc__icon--dark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="4.25" width="13" height="15.5" rx="1.75"/><circle cx="9.25" cy="12" r="4.25"/><path d="M5.6 10.6h7.3M5 12h8.5M5.6 13.4h7.3"/><path d="M19.5 5.75v12.5"/><path d="M17.75 7.5 19.5 5.75l1.75 1.75"/><path d="M17.75 16.5l1.75 1.75 1.75-1.75"/></svg></span>
+            <p class="svc__tag svc__tag--light mono">All-year comfort</p>
+            <h3 class="svc__title">Central cooling &amp; heat pumps</h3>
+            <p>Repairs, refrigerant checks and new heat pump installs sized for your actual rooms, not a rule of thumb.</p>
+            <ul class="ticks ticks--light">
+              <li>Room-by-room sizing before any install</li>
+              <li>Coil clean and refrigerant check</li>
+              <li>Thermostat set-up you can actually use</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc svc--tune">
+          <span class="svc__icon svc__icon--dark"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0"/><path d="M4 15.5h2M18 15.5h2M12 7.5v2M6.35 9.85l1.4 1.4M17.65 9.85l-1.4 1.4"/><path d="M12 15.5 15.4 11.2"/><circle cx="12" cy="15.5" r="1.1"/><path d="M3 19.25h18"/></svg></span>
+          <div>
+            <p class="svc__tag svc__tag--light mono">Twice a year</p>
+            <h3 class="svc__title">Seasonal tune-ups</h3>
+          </div>
+          <p>A thorough check in spring and fall so the first cold night or heat wave isn’t the day you find out something’s wrong.</p>
+        </article>
+      </div>
+    </section>
+    <div class="note-slot" data-note-slot="services"></div>
+
+    <!-- CHAPTER 4: ESTIMATOR -->
+    <section class="estimate" id="estimate" aria-labelledby="estimate-title">
+      <div class="estimate__bg" aria-hidden="true"><img src="assets/img/house-evening.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"></div>
+      <div class="wrap estimate__grid">
+        <div class="estimate__form">
+          <p class="eyebrow mono">Comfort check</p>
+          <h2 class="h2 reveal" id="estimate-title">Three taps to a ballpark.</h2>
+          <p class="body-lg on-dark-muted">Pick what fits. You’ll see a sample price range right away, then you can turn it into a written quote.</p>
+
+          <fieldset class="chips" data-group="size">
+            <legend class="mono">1 · Home size</legend>
+            <label><input type="radio" name="size" value="0.85"><span>Apartment or condo</span></label>
+            <label><input type="radio" name="size" value="1" checked><span>Townhouse or small home</span></label>
+            <label><input type="radio" name="size" value="1.3"><span>Larger family home</span></label>
+          </fieldset>
+          <fieldset class="chips" data-group="system">
+            <legend class="mono">2 · System</legend>
+            <label><input type="radio" name="system" value="heat" checked><span>Boiler or furnace</span></label>
+            <label><input type="radio" name="system" value="cool"><span>Heat pump or central air</span></label>
+            <label><input type="radio" name="system" value="tune"><span>Tune-up only</span></label>
+          </fieldset>
+          <fieldset class="chips" data-group="urgency">
+            <legend class="mono">3 · Urgency</legend>
+            <label><input type="radio" name="urgency" value="0" checked><span>This week is fine</span></label>
+            <label><input type="radio" name="urgency" value="60"><span>Within 48 hours</span></label>
+            <label><input type="radio" name="urgency" value="140"><span>Today, it’s off</span></label>
+          </fieldset>
+        </div>
+
+        <aside class="estimate__result" aria-live="polite" aria-labelledby="result-label">
+          <p class="mono result__label" id="result-label">Sample estimate</p>
+          <p class="result__range"><span data-lo>$330</span><span class="result__dash">–</span><span data-hi>$610</span></p>
+          <p class="result__summary" data-summary>Boiler or furnace repair · townhouse or small home · this week</p>
+          <p class="result__fine">Sample pricing for this demo only, not a real quote. A live site shows the owner’s own price ranges.</p>
+          <a class="btn btn--copper btn--block" href="#quote" data-carry>Turn this into a written quote</a>
+        </aside>
+      </div>
+    </section>
+    <div class="note-slot" data-note-slot="estimate"></div>
+
+    <!-- CHAPTER 5: QUOTE -->
+    <section class="quote" id="quote" aria-labelledby="quote-title">
+      <div class="quote__bg" aria-hidden="true"><img src="assets/img/house-evening.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"></div>
+      <div class="wrap quote__grid">
+        <div class="quote__copy">
+          <p class="eyebrow mono">Written quote</p>
+          <h2 class="h2 reveal" id="quote-title">Tell us what’s going on. No pressure.</h2>
+          <p class="body-lg">Four quick fields. On a live site, the owner gets your request on their phone and calls you back to confirm a time.</p>
+          <ol class="steps">
+            <li><span class="mono">01</span><div><strong>You send the basics</strong><p>Name, number, the system and a line about the problem.</p></div></li>
+            <li><span class="mono">02</span><div><strong>We call to confirm</strong><p>A real person checks the details and offers a visit window.</p></div></li>
+            <li><span class="mono">03</span><div><strong>Price on paper first</strong><p>No work starts until you’ve approved the written price.</p></div></li>
+          </ol>
+          <a class="call-card" href="tel:+15550148290"><span class="mono">Rather talk?</span><strong>(555) 014-8290</strong></a>
+        </div>
+
+        <form class="quote__form" novalidate data-demo-form>
+          <p class="form__label mono">Sample form · nothing is sent</p>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="field"><label for="f-service">What needs attention?</label>
+            <select id="f-service" name="service">
+              <option value="heat">Heating or boiler repair</option>
+              <option value="cool">Heat pump or central air</option>
+              <option value="tune">Seasonal tune-up</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-note">A line about the problem</label><textarea id="f-note" name="note" rows="3"></textarea></div>
+          <button class="btn btn--copper btn--block" type="submit">Preview my request</button>
+          <p class="form__msg" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+    <div class="note-slot" data-note-slot="quote"></div>
+
+    <!-- LAYOUT EXPLANATION -->
+    <section class="breakdown" id="layout-notes" aria-labelledby="bd-title">
+      <div class="wrap">
+        <div class="breakdown__head">
+          <p class="eyebrow mono">Layout notes · how this sample is built</p>
+          <h2 class="h2" id="bd-title">Every section has a reason.</h2>
+          <p class="body-lg on-dark-muted">This is a True North Local sample showcase. Each section below explains why it sits where it does, the craft rule it follows, and the motion and performance technique behind it. Flip the <strong>Layout notes</strong> switch to pin these notes onto the page itself.</p>
+        </div>
+        <button class="pill pill--notes bd-toggle" type="button" data-notes-toggle aria-pressed="false">Layout notes: <b>Off</b></button>
+        <div class="bd-list">
+        <article class="bd-item" data-note="header" id="note-header">
+          <p class="bd-num mono">01</p>
+          <h3 class="bd-title">Sample ribbon + sticky header</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>The first two seconds decide trust. The phone number and the quote button live in the header from the first pixel, and the ribbon says plainly that this is a sample.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>The real Ridgeway lockup at its native ratio (never stretched). Labels are 12–13px mono, tracked +0.1em. The header turns into tinted navy glass only after you scroll, so the hero stays clean.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>No animation on the header itself: one class toggles on scroll. The call button stays a 44px+ tap target at every width.</dd></div>
+          </dl>
+        </article>
+        <article class="bd-item" data-note="hero" id="note-hero">
+          <p class="bd-num mono">02</p>
+          <h3 class="bd-title">Chapter 1 · Multi-plane hero, “Window to the home”</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>It opens on what the customer actually cares about, a warm, lit home on a cold evening, and offers one tap to call before any scrolling.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>Display serif at about 6× body size, tracked −0.035em, line-height 1.0, with one italic accent word. A left atmospheric vignette keeps every line above 7:1 contrast with no flat panel. The brand crest sits in open sky, never behind the headline.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>Three depth planes move at different speeds: sky and house at 0.6×, haze and window light at 0.85×, foreground path at 1.2×. Each uses translate3d only. The house is a real <img> with fetchpriority=high, so it counts as LCP and still shows with no JavaScript.</dd></div>
+          </dl>
+        </article>
+        <article class="bd-item" data-note="portal" id="note-portal">
+          <p class="bd-num mono">03</p>
+          <h3 class="bd-title">Chapter 2 · Pinned scroll-scrubbed portal</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>After the promise comes proof of method. A window opening into the house is the page’s one set-piece. It sits second so it rewards the very first scroll.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>A framed window with a beveled navy edge and a thin copper inner line, set into the misty ridgeline backdrop and kept clear of the photo so nothing cuts across the subject. Chapter text gets its own navy scrim, so contrast never depends on the moving photo.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>A sticky stage on a 220svh runway. GSAP ScrollTrigger scrubs a single progress value. Lenis smooths the mouse wheel only (syncTouch off, ignoreMobileResize on). The window scales up while the photo counter-scales, so the scene holds still and lands at 1:1. Only transform and opacity animate.</dd></div>
+          </dl>
+        </article>
+        <article class="bd-item" data-note="services" id="note-services">
+          <p class="bd-num mono">04</p>
+          <h3 class="bd-title">Chapter 3 · Tactile layered services</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>A rest beat after the set-piece. The visitor now wants to know “do they handle my job?” Three named services, each with what’s included.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>An asymmetric 12-column layout: one large photo card, one dark material card and one wide horizontal card, never three equal boxes. A warm stone background with layered light, a faded ridgeline band at the foot, an embossed brand mark and grain instead of a flat slab.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>The service photo drifts inside its mask (image parallax) and headings rise once. Nothing loops and nothing bobs.</dd></div>
+          </dl>
+        </article>
+        <article class="bd-item" data-note="estimate" id="note-estimate">
+          <p class="bd-num mono">05</p>
+          <h3 class="bd-title">Chapter 4 · Comfort check estimator</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>Interaction builds commitment. Three taps give a ballpark, and the result button carries those choices into the quote form.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>Tactile chip buttons with a pressed state, large serif numerals for the range and a clear ‘sample pricing’ label. An evening backdrop with a strong navy vignette behind every text column.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>Fully client-side. The range counts to its new value in 300ms (instant with reduced motion). These are real radio inputs, so keyboards and screen readers work.</dd></div>
+          </dl>
+        </article>
+        <article class="bd-item" data-note="quote" id="note-quote">
+          <p class="bd-num mono">06</p>
+          <h3 class="bd-title">Chapter 5 · Quote form + mobile call bar</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>The close. Only four fields, placed right after the estimate while intent is highest. On phones, a call bar stays pinned to the bottom of the screen.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>18px inputs, 48px-tall fields, labels that never disappear, and a copper submit button with 5.3:1 white text.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>No motion here, because speed is the feature. The demo confirmation shows on the page and nothing is sent anywhere.</dd></div>
+          </dl>
+        </article>
+        <article class="bd-item" data-note="system" id="note-system">
+          <p class="bd-num mono">07</p>
+          <h3 class="bd-title">Fallbacks, performance + $0 stack</h3>
+          <dl>
+            <div><dt class="mono">Why it’s here</dt><dd>A premium page has to read as finished even when motion is off, on an older iPhone, or when a script fails to load.</dd></div>
+            <div><dt class="mono">Craft rule</dt><dd>Grain at 4% opacity, one light direction across every image, and three hues plus neutrals, all from the Ridgeway brand kit. No grids, dot patterns or off-brand gradients.</dd></div>
+            <div><dt class="mono">Motion &amp; performance</dt><dd>prefers-reduced-motion and the Motion: Off switch remove the pin, scrub and smoothing and show every chapter. With no JavaScript you get the same static page. Stack: static files plus free CDN GSAP 3, ScrollTrigger, Lenis and Google Fonts, at $0/month.</dd></div>
+          </dl>
+        </article>
+        </div>
+        <div class="note-slot" data-note-slot="system"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <img src="assets/brand/ridgeway-lockup-light-on-dark.svg" alt="Ridgeway Heating &amp; Cooling" width="157" height="36" loading="lazy">
+      <p>Sample showcase for a fictional heating and cooling business. Phone number, prices and services are placeholders.</p>
+      <p class="mono site-footer__credit">Sample site design · True North Local</p>
+    </div>
+  </footer>
+
+  <div class="callbar" role="region" aria-label="Quick contact">
+    <a class="btn btn--copper" href="tel:+15550148290">Call now</a>
+    <a class="btn btn--ghost" href="#quote">Get a quote</a>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
